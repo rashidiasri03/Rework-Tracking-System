@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rework Tracking System</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="login-page" class="page active">
+        <div class="login-container">
+            <div class="login-form">
+                <div class="profile-avatar1">
+                    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAABkCAYAAABw4pVUAAAACXBIWXMAAAsTAAALEwEAmpwYAAAFlUlEQVR4nO2dSYxVRRSGr0ODO+Oa24JE4gZ1wcpoFJQQE2JciHOiURNNHKJRIkI7EGgVIy7YaQSDHYedq84zBoeFA6gs0ISgiSASFyYIcWLqtvszJx6Tx4tN36HGW/Ulb9Ov762q+79bderUqVNFkclkMplMRwHOAy4HbgGeBt4GdgLfAvuBo8Ap/RzVv8l3XwBv6TU36z3m+m5PdADnAkuANcAO4ATmmAR2A5uA5VmgmUU4G7gOeBP4A3dIWduBa6UOReoAw8ALwCH8cwh4HiiL1AAuArYY7o5MMQGMAZcUiQghg/LfhM+kGgULiq4BDAGPAn8SH8eB9Z0xANSa+Z74+U4G/yJy81V+WVN0h2kd++YUEVpPn9NdvpLxsIgB4HqdMXedI8CKImSAO9VsTIVJ4J4iRIBHOjZe1BlXVhchAWyoXP3usr4IAeAh308iIB73LcYdiXZTZ+q+7vZpTYUwgI8D88QpCPR8V0bXZdxaX8D8gEzbcmD+E4pJfKFLv9SugN6AchZBfL1BMjEeciHIZtxSzvLAe/qw5bv3G1xvk5dcOApl4HJJ2fKB+hREntUyW2LM9eS17c3yBti+vi37rDgjgWc8NKYrPGXDqvrLd6si5phR7zDwjoNKjzu2hlyXN2ZKjIsdrYGXjgdf1+WJZ3ihCUG24oay44IIr7UVY1hdAS7oObaGfFhfJ1vFfWkQW8Yso23CO0OIKOwaBxuFreqsPGOHpU0EkcDnjB221RVjjsModN/rGeMeyv+9licYuIp01jNKT+VfUUeQZx1WLFVBRuoI8onDivn2xvY8lf9RnT19MoHJ2OVEpYh63RyZccPiKoLIbteMG24KbUBPnZEqgsg2Lh+Md3w9pNkaicd9HWUC7vdBPq0iiGRB8EGZoCDfVBHkR0+V6yWwHjLIgSqCSBhkxg2HqwjiaoUwAydjFGS8pTUUgjXVSpBfCYsy4lBSI12Wr0F9JtpGt4csyIGQzd6ZaBvdHoI11crs/Yy4KAN+A4xMDH25TpoS8htgxHXiO8p93LJVFJLVNRKD+7203AWF1MWtqiLIZZ4rWSYkyOKqS7guUu/9rJtHpxyPCb0z3H9KU9BK3VwkRquWFA342HJl3pV8WlrWjYTDDX07jd+zXNaHlcRwNLBfHeBk9IeBOi2zXN66OoJcabky9/eVdYFu+fKN5IM8v69eD4QUKDdkOZRUBFgL3Oo4CcFs7NQ6rbX8I/ntvy67jiiS8Tljh621xFBBJP22CTarKX2fWhaxcRy4V9vwiqF7XtN0w85PLQveNXDPUeJjw0AbvjawYees2oIY2tLWG7jfauLjiYE2fNDyfhsbiaGFly1XEOXalXqvRfrriI2DsjVc27CyZY4wiZme11gQrcTrBhr1i4ekNSaZ1ja05dVWYqggC3XTe6YdE8bSa0S4RhIi242IoYIsqDFRCmm9wQZN2ieJe4aNCaKirIvQvW2DJu170qgYfTtz91mqcEyUNdu311ruRZ29T3d4jbsKddo31ShJQE1RXq5U7YzwolUx+g5qiS1UyJfn2H6aWBVlOMCQ05CQJNPznYjRJ8qKQFKNh4a4i5Y7FaNPlNtyMv7TEIPnLi9i9Iny4Ol1SprHihDQ09hS57kiJICHE+2+poM78mjggJeJxAbw24uQUesrBZP4sDdrquE8pcuTxy+jOVgykaNXh4pY0ZDMKl7i0Nlr3VHoisiP7z7WqeO7/+fYi7FI1ugnNXrT7EpfiOiS8BZH+1CamLLyo1lUpIYu9IwaiJA0FX+1sXXcVBfQsNWlwBuaZNgVEoW+TWJtG+VjTwHgHGAJsAbYYThAW8aF3cAmzW1v/rCursO/wRUSeb5KthFr/y6Tzj3Afk0ndUo/R/Rve/R/xjRaRq69NAuQyWQymaLD/AOFkCuRh/THkwAAAABJRU5ErkJggg==" alt="test-account">
+                </div>
+                
+                <div id="error-message" class="error-message hidden"></div>
+                <div id="success-message" class="success-message hidden"></div>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <div class="input-with-icon">
+                            <span class="input-icon"></span>
+                            <input type="email" id="email" placeholder="Username" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="input-with-icon">
+                            <span class="input-icon"></span>
+                            <input type="password" id="password" placeholder="Password" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <div class="remember-me">
+                            <input type="checkbox" id="remember-me">
+                            <label for="remember-me">Remember me</label>
+                        </div>
+                        <button type="button" id="forgot-password" class="link-button">Forgot Password?</button>
+                    </div>
+                    
+                    <button type="submit" id="login-btn" class="btn-primary">LOGIN</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+     <!-- Navigation -->
+    <nav id="navbar" class="navbar hidden">
+        <div class="nav-container">
+            <!-- Add hamburger menu button -->
+            <div class="hamburger-menu" id="hamburger-menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            
+            <div class="nav-brand">Rework System</div>
+            <div class="nav-center">
+                <div class="search-container">
+                    <input type="text" id="search-input" placeholder="Search items, users, activities..." class="search-input">
+                    <button id="search-button" class="search-button">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="nav-right">
+                <div class="user-info">
+                    <span class="user-avatar"><img width="30" height="30" src="https://img.icons8.com/pastel-glyph/50/check-male.png" alt="check-male"/> 
+</span>
+                    <span id="user-name" class="user-name"></span>
+                </div>
+                <button id="logout-btn" class="logout-btn">
+                    <span class="logout-icon"></span>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Add Sidebar -->
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-content">
+            <div class="sidebar-header">
+                <div class="sidebar-title">
+                    <img src="favicon.png" alt="Logo" class="sidebar-logo">
+                    <h3>User Menu</h3>
+                </div>
+                <button id="sidebar-close" class="sidebar-close">&times;</button>
+            </div>
+            <div class="sidebar-menu">
+                <!-- User Menu Toggle Button -->
+                <div class="sidebar-menu-toggle" id="sidebar-menu-toggle">
+                    <span class="menu-text">Menu</span>
+                    <span class="menu-icon">▼</span>
+                </div>
+                <!-- Dropdown Menu within Sidebar -->
+                <div class="sidebar-dropdown" id="sidebar-dropdown">
+                    <!-- Navigation Items -->
+                    <a href="#" class="sidebar-dropdown-item active" data-section="overview">
+                        <span class="sidebar-icon"><img width="25" height="25" src="https://img.icons8.com/sf-black/64/overview-pages-2.png" alt="overview-pages-2"/> </span>
+                        <span>OVERVIEW</span>
+                    </a>
+                    <a href="#" class="sidebar-dropdown-item" data-section="items">
+                        <span class="sidebar-icon"><img width="25" height="25" src="https://img.icons8.com/ios-filled/50/todo-list.png" alt="items-list"/> </span>
+                        <span>ITEMS</span>
+                    </a>
+                    <a href="#" class="sidebar-dropdown-item" data-section="activity">
+                        <span class="sidebar-icon"><img width="25" height="25" src="https://img.icons8.com/ios-filled/50/static-view-level1.png" alt="static-view-level1"/> </span>
+                        <span>ACTIVITY</span>
+                    </a>
+                    <a href="#" class="sidebar-dropdown-item" data-section="users">
+                        <span class="sidebar-icon"><svg xmlns="http://www.w3.org/2000/svg" fill="black" viewBox="0 0 24 24" width="24" height="24">
+  <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5s-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V20h14v-3.5C15 14.17 10.33 13 8 13zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V20h6v-3.5c0-2.33-4.67-3.5-7-3.5z"/>
+</svg>
+</span>
+                        <span>USERS</span>
+                    </a>
+                    
+                    <div class="dropdown-divider"></div>
+                    
+                    <!-- User Profile Options -->
+                    <a href="#" id="profile-menu" class="sidebar-dropdown-item">
+                        <span class="sidebar-icon"><img width="24" height="24" src="https://img.icons8.com/plumpy/24/contract-job.png" alt="contract-job"/></span>
+                        <span>Your Profile</span>
+                    </a>
+                    <a href="#" id="edit-password-menu" class="sidebar-dropdown-item">
+                        <span class="sidebar-icon">🔐</span>
+                        <span>Edit Password</span>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a href="#" id="logout-menu" class="sidebar-dropdown-item logout-item">
+                        <span class="sidebar-icon"><img width="24" height="24" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAAACXBIWXMAAAsTAAALEwEAmpwYAAABy0lEQVR4nO2aS0rDUBiFM3IqOhRnOlUn4siBOi20OSdkK+oKfOECxAduQtyACB3UFTit3YCE8t8OItFE+kp720L/m5ADZ1QK5/vPve1NuF4chisCXAvZMWTsiL+EvEqyebZKvuBA8LEW4HIWkI6zIGTHGkQ77DR7FQj1WzBVI9SffNVIJu2JV40MS3viIwaeje8fmiDYF+DWs5V68D4LeWcd3GkQYC/N9CDkSxyGq4UE6YbhdprpIwVrWsNohx8wcJZkioBNA3zOBOPY0ur2yOO5YLTDj8CQUQ84GYZJllschuuFATEZzJhmJsJoh54IEwRH1jDagSfCAN9Zzql7RjvsNHt9mtjMAtMSQ55G9fqGt0RFec0s+puvoWgczLwgWRMCvGsvPwGai4OQb4UGMeR5KZaW/G328+Jvdi7HXg6EIVtxrbb2/6F20NL/IUr+EWWwiYIeGltjIQp2jG/lQrgGIqV5sEJJHnW7vr9VipcP0mjs/GYCHoV8LezrIEPeWwd3HCQ2wJPx/QMJgl0BbooLwkFXIMaBFkzVCPUnXzWSSXviVSPDSq4UaU8910Dbs1VylUg9cI4FuLAGSS+eJTDuNAO0E4hZLp79ABiL77sQuPR4AAAAAElFTkSuQmCC" alt="exit"></span>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Profile Modal -->
+    <div id="profile-modal" class="modal hidden">
+        <div class="modal-content profile-modal-content">
+            <span class="close">&times;</span>
+            <div class="profile-header">
+                <div class="profile-avatar">
+                    <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" width="80" height="80" class="avatar-image">
+                        <!-- Outer Circle -->
+                        <circle cx="100" cy="100" r="90" stroke="black" stroke-width="8" fill="none" />
+                        
+                        <!-- Head Silhouette -->
+                        <path d="M100 60c20 0 30 20 30 35s-10 30-30 30-30-15-30-30 10-35 30-35z" fill="black" />
+                        <path d="M70 125c20 10 40 10 60 0 10 5 20 20 20 30H50c0-10 10-25 20-30z" fill="black" />
+                        
+                        <!-- Face Recognition Dots & Lines -->
+                        <circle cx="100" cy="75" r="2" fill="white" />
+                        <circle cx="85" cy="85" r="2" fill="white" />
+                        <circle cx="115" cy="85" r="2" fill="white" />
+                        <circle cx="95" cy="100" r="2" fill="white" />
+                        <circle cx="105" cy="100" r="2" fill="white" />
+                        <circle cx="100" cy="110" r="2" fill="white" />
+                        <line x1="100" y1="75" x2="85" y2="85" stroke="white" />
+                        <line x1="100" y1="75" x2="115" y2="85" stroke="white" />
+                        <line x1="85" y1="85" x2="95" y2="100" stroke="white" />
+                        <line x1="115" y1="85" x2="105" y2="100" stroke="white" />
+                        <line x1="95" y1="100" x2="100" y2="110" stroke="white" />
+                        <line x1="105" y1="100" x2="100" y2="110" stroke="white" />
+                        
+                        <!-- Green Corners -->
+                        <rect x="40" y="40" width="10" height="3" fill="limegreen" />
+                        <rect x="40" y="40" width="3" height="10" fill="limegreen" />
+                        <rect x="150" y="40" width="10" height="3" fill="limegreen" transform="rotate(90 150 40)" />
+                        <rect x="150" y="40" width="3" height="10" fill="limegreen" />
+                        <rect x="40" y="150" width="10" height="3" fill="limegreen" transform="rotate(180 45 151.5)" />
+                        <rect x="40" y="150" width="3" height="10" fill="limegreen" transform="rotate(180 41.5 155)" />
+                        <rect x="150" y="150" width="10" height="3" fill="limegreen" />
+                        <rect x="150" y="150" width="3" height="10" fill="limegreen" />
+                        
+                        <!-- Green Check Circle -->
+                        <circle cx="150" cy="150" r="20" fill="limegreen" />
+                        <polyline points="142,150 148,156 158,144" stroke="white" stroke-width="3" fill="none" />
+                    </svg>
+                </div>
+                <h2 id="profile-name">User Profile</h2>
+            </div>
+            <div class="profile-details">
+                <div class="profile-field">
+                    <label>Name:</label>
+                    <span id="profile-display-name"></span>
+                </div>
+                <div class="profile-field">
+                    <label>Email:</label>
+                    <span id="profile-display-email"></span>
+                </div>
+                <div class="profile-field">
+                    <label>Role:</label>
+                    <span id="profile-display-role" class="role-badge"></span>
+                </div>
+                <div class="profile-field">
+                    <label>Department:</label>
+                    <span id="profile-display-department"></span>
+                </div>
+                <div class="profile-field">
+                    <label>Contact:</label>
+                    <span id="profile-display-contact"></span>
+                </div>
+                <div class="profile-field">
+                    <label>Last Login:</label>
+                    <span id="profile-display-lastlogin"></span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button id="close-profile-btn" class="btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Edit Password Modal -->
+    <div id="edit-password-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Change Password</h2>
+            <form id="edit-password-form">
+                <div class="form-group">
+                    <label for="current-password">Current Password:</label>
+                    <input type="password" id="current-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="new-password">New Password:</label>
+                    <input type="password" id="new-password" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirm-password">Confirm New Password:</label>
+                    <input type="password" id="confirm-password" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Change Password</button>
+                    <button type="button" id="cancel-password-btn" class="btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add overlay for sidebar -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Admin Dashboard -->
+     <div id="admin-dashboard" class="page dashboard">
+        <div class="container">
+            <!-- Overview Section -->
+            <div id="overview-section" class="dashboard-section active">
+                <h1>Admin Dashboard</h1>
+
+            <div id="dashboard-stats" class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <div class="stat-value" id="total-items">0</div>
+                        <div class="stat-label">Total Items</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <div class="stat-value blue" id="in-progress">0</div>
+                        <div class="stat-label">In Progress</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <div class="stat-value yellow" id="rework-pending">0</div>
+                        <div class="stat-label">Rework Pending</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <div class="stat-value green" id="rework-done">0</div>
+                        <div class="stat-label">Rework Done</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-content">
+                        <div class="stat-value dark-green" id="completed">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Item Management</h2>
+                <button id="add-item-btn" class="btn-primary">Add New Item</button>
+                <div id="items-table" class="table-container"></div>
+            </div>
+            
+            <div class="section">
+                <h2>Recent Activity</h2>
+                <div id="activity-logs" class="activity-container"></div>
+            </div>
+            
+            <div class="section">
+                <h2>User Management</h2>
+                <button id="add-user-btn" class="btn-primary">Add New User</button>
+                <div id="users-table" class="table-container"></div>
+            </div>
+        </div>
+
+        <!-- Activity Section -->
+            <div id="activity-section" class="dashboard-section">
+                <h1>Activity Monitor</h1>
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Recent Activity</h2>
+                        <div class="sort-controls">
+                            <select id="activity-sort-by" class="sort-select">
+                                <option value="timestamp">Sort by Date</option>
+                                <option value="action">Sort by Action</option>
+                                <option value="performedBy">Sort by User</option>
+                                <option value="itemId">Sort by Item ID</option>
+                            </select>
+                            <select id="activity-sort-order" class="sort-select">
+                                <option value="desc">Newest First</option>
+                                <option value="asc">Oldest First</option>
+                            </select>
+                            <button id="activity-refresh-btn" class="btn-refresh">🔄 Refresh</button>
+                        </div>
+                    </div>
+                    <div id="activity-logs-full" class="activity-container-enhanced"></div>
+                </div>
+            </div>
+
+            <!-- Users Section -->
+            <div id="users-section" class="dashboard-section">
+                <h1>User Management</h1>
+                <div class="section">
+                    <div class="section-header">
+                        <h2>All Users</h2>
+                        <div class="sort-controls">
+                            <select id="users-sort-by" class="sort-select">
+                                <option value="name">Sort by Name</option>
+                                <option value="role">Sort by Role</option>
+                                <option value="department">Sort by Department</option>
+                                <option value="lastLogin">Sort by Last Login</option>
+                                <option value="email">Sort by Email</option>
+                            </select>
+                            <select id="users-sort-order" class="sort-select">
+                                <option value="asc">A-Z / Oldest</option>
+                                <option value="desc">Z-A / Newest</option>
+                            </select>
+                            <button id="users-refresh-btn" class="btn-refresh">🔄 Refresh</button>
+                        </div>
+                    </div>
+                    <button id="add-user-btn-users" class="btn-primary">Add New User</button>
+                    <div id="users-table-full" class="table-container-enhanced"></div>
+                </div>
+            </div>
+
+            <!-- Items Section -->
+            <div id="items-section" class="dashboard-section">
+                <h1>My Items</h1>
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Items Management</h2>
+                        <div class="sort-controls">
+                            <select id="items-sort-by" class="sort-select">
+                                <option value="itemId">Sort by ID</option>
+                                <option value="name">Sort by Name</option>
+                                <option value="status">Sort by Status</option>
+                                <option value="lastUpdated">Sort by Last Updated</option>
+                            </select>
+                            <select id="items-sort-order" class="sort-select">
+                                <option value="asc">A-Z / Oldest</option>
+                                <option value="desc">Z-A / Newest</option>
+                            </select>
+                            <button id="items-refresh-btn" class="btn-refresh">🔄 Refresh</button>
+                        </div>
+                    </div>
+                    <button id="add-item-btn-items" class="btn-primary">Add New Item</button>
+                    <div id="user-items-container" class="items-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Staff Dashboard -->
+    <div id="staff-dashboard" class="page dashboard">
+        <div class="container">
+            <h1>Staff Dashboard</h1>
+            
+            <!-- Staff Navigation Tabs -->
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="staff-overview">Overview</button>
+                <button class="tab-btn" data-tab="staff-all-items">All Items</button>
+                <button class="tab-btn" data-tab="staff-assigned-items">My Assigned Items</button>
+                <button class="tab-btn" data-tab="staff-item-groups">Item Groups</button>
+            </div>
+            
+            <!-- Overview Tab -->
+            <div id="staff-overview" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div class="stat-value" id="staff-total-items">0</div>
+                            <div class="stat-label">Total Items</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div class="stat-value blue" id="staff-in-progress">0</div>
+                            <div class="stat-label">In Progress</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div class="stat-value yellow" id="staff-rework-pending">0</div>
+                            <div class="stat-label">Rework Pending</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div class="stat-value green" id="staff-rework-done">0</div>
+                            <div class="stat-label">Rework Done</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Items for Inspection</h2>
+                    <div id="staff-items" class="items-grid"></div>
+                </div>
+            </div>
+            
+            <!-- All Items Tab -->
+            <div id="staff-all-items" class="tab-content">
+                <div class="section">
+                    <div class="section-header">
+                        <h2>All Items</h2>
+                        <div class="sort-controls">
+                            <select id="staff-items-sort-by" class="sort-select">
+                                <option value="itemId">Sort by ID</option>
+                                <option value="name">Sort by Name</option>
+                                <option value="status">Sort by Status</option>
+                                <option value="lastUpdated">Sort by Last Updated</option>
+                            </select>
+                            <select id="staff-items-sort-order" class="sort-select">
+                                <option value="asc">A-Z / Oldest</option>
+                                <option value="desc">Z-A / Newest</option>
+                            </select>
+                            <button id="staff-items-refresh-btn" class="btn-refresh">🔄 Refresh</button>
+                        </div>
+                    </div>
+                    <button id="staff-add-item-btn" class="btn-primary">Add New Item</button>
+                    <div id="staff-all-items-container" class="items-grid"></div>
+                </div>
+            </div>
+            
+            <!-- Assigned Items Tab -->
+            <div id="staff-assigned-items" class="tab-content">
+                <div class="section">
+                    <div class="section-header">
+                        <h2>My Assigned Items</h2>
+                        <div class="sort-controls">
+                            <select id="staff-assigned-sort-by" class="sort-select">
+                                <option value="itemId">Sort by ID</option>
+                                <option value="name">Sort by Name</option>
+                                <option value="status">Sort by Status</option>
+                                <option value="lastUpdated">Sort by Last Updated</option>
+                            </select>
+                            <select id="staff-assigned-sort-order" class="sort-select">
+                                <option value="asc">A-Z / Oldest</option>
+                                <option value="desc">Z-A / Newest</option>
+                            </select>
+                            <button id="staff-assigned-refresh-btn" class="btn-refresh">🔄 Refresh</button>
+                        </div>
+                    </div>
+                    <div id="staff-assigned-items-container" class="items-grid"></div>
+                </div>
+            </div>
+            
+            <!-- Item Groups Tab -->
+            <div id="staff-item-groups" class="tab-content">
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Item Groups</h2>
+                        <button id="staff-add-group-btn" class="btn-primary">CREATE NEW GROUP</button>
+                    </div>
+                    <div id="staff-groups-container" class="groups-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Developer Dashboard -->
+    <div id="developer-dashboard" class="page dashboard">
+        <div class="container">
+            <h1>Developer Dashboard</h1>
+            
+            <!-- Developer Navigation Tabs -->
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" data-tab="dev-overview">Overview</button>
+                <button class="tab-btn" data-tab="dev-all-items">All Items</button>
+                <button class="tab-btn" data-tab="dev-assigned-items">My Assigned Items</button>
+                <button class="tab-btn" data-tab="dev-item-groups">Item Groups</button>
+            </div>
+            
+            <!-- Overview Tab -->
+            <div id="dev-overview" class="tab-content active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div class="stat-value" id="dev-total-items">0</div>
+                            <div class="stat-label">Total Items</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div class="stat-value blue" id="dev-in-progress">0</div>
+                            <div class="stat-label">In Progress</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div class="stat-value yellow" id="dev-rework-pending">0</div>
+                            <div class="stat-label">Rework Pending</div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-content">
+                            <div class="stat-value green" id="dev-rework-done">0</div>
+                            <div class="stat-label">Rework Done</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h2>Assigned Rework Items</h2>
+                    <div id="developer-items" class="items-grid"></div>
+                </div>
+            </div>
+            
+            <!-- All Items Tab -->
+            <div id="dev-all-items" class="tab-content">
+                <div class="section">
+                    <div class="section-header">
+                        <h2>All Items</h2>
+                        <div class="sort-controls">
+                            <select id="dev-items-sort-by" class="sort-select">
+                                <option value="itemId">Sort by ID</option>
+                                <option value="name">Sort by Name</option>
+                                <option value="status">Sort by Status</option>
+                                <option value="lastUpdated">Sort by Last Updated</option>
+                            </select>
+                            <select id="dev-items-sort-order" class="sort-select">
+                                <option value="asc">A-Z / Oldest</option>
+                                <option value="desc">Z-A / Newest</option>
+                            </select>
+                            <button id="dev-items-refresh-btn" class="btn-refresh">🔄 Refresh</button>
+                        </div>
+                    </div>
+                    <button id="dev-add-item-btn" class="btn-primary">Add New Item</button>
+                    <div id="dev-all-items-container" class="items-grid"></div>
+                </div>
+            </div>
+            
+            <!-- Assigned Items Tab -->
+            <div id="dev-assigned-items" class="tab-content">
+                <div class="section">
+                    <div class="section-header">
+                        <h2>My Assigned Items</h2>
+                        <div class="sort-controls">
+                            <select id="dev-assigned-sort-by" class="sort-select">
+                                <option value="itemId">Sort by ID</option>
+                                <option value="name">Sort by Name</option>
+                                <option value="status">Sort by Status</option>
+                                <option value="lastUpdated">Sort by Last Updated</option>
+                            </select>
+                            <select id="dev-assigned-sort-order" class="sort-select">
+                                <option value="asc">A-Z / Oldest</option>
+                                <option value="desc">Z-A / Newest</option>
+                            </select>
+                            <button id="dev-assigned-refresh-btn" class="btn-refresh">🔄 Refresh</button>
+                        </div>
+                    </div>
+                    <div id="dev-assigned-items-container" class="items-grid"></div>
+                </div>
+            </div>
+            
+            <!-- Item Groups Tab -->
+            <div id="dev-item-groups" class="tab-content">
+                <div class="section">
+                    <div class="section-header">
+                        <h2>Item Groups</h2>
+                        <button id="dev-add-group-btn" class="btn-primary">CREATE NEW GROUP</button>
+                    </div>
+                    <div id="dev-groups-container" class="groups-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Item Detail Modal -->
+    <div id="item-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modal-title">Item Details</h2>
+            <div id="modal-body"></div>
+            <div class="modal-actions">
+                <button id="request-rework-btn" class="btn-warning hidden">Request Rework</button>
+                <button id="complete-rework-btn" class="btn-success hidden">Complete Rework</button>
+                <button id="close-modal-btn" class="btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add User Modal -->
+    <div id="user-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New User</h2>
+            <form id="user-form">
+                <div class="form-group">
+                    <label for="user-name">Name:</label>
+                    <input type="text" id="user-name-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-email">Email:</label>
+                    <input type="email" id="user-email-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-password">Password:</label>
+                    <input type="password" id="user-password-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-role">Role:</label>
+                   <select id="user-role-input" required>
+                        <option value="">Select Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="staff">Staff</option>
+                        <option value="developer">Developer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="user-department">Department:</label>
+                    <input type="text" id="user-department-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="user-contact">Contact Number:</label>
+                    <input type="tel" id="user-contact-input" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Add User</button>
+                    <button type="button" id="cancel-user-btn" class="btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit User Modal -->
+    <div id="edit-user-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Edit User</h2>
+            <form id="edit-user-form">
+                <input type="hidden" id="edit-user-uid">
+                <div class="form-group">
+                    <label for="edit-user-name">Name:</label>
+                    <input type="text" id="edit-user-name-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-user-email">Email:</label>
+                    <input type="email" id="edit-user-email-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-user-password">Password:</label>
+                    <input type="password" id="edit-user-password-input" placeholder="Leave blank to keep current password">
+                </div>
+                <div class="form-group">
+                    <label for="edit-user-role">Role:</label>
+                   <select id="edit-user-role-input" required>
+                        <option value="">Select Role</option>
+                        <option value="admin">Admin</option>
+                        <option value="staff">Staff</option>
+                        <option value="developer">Developer</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="edit-user-department">Department:</label>
+                    <input type="text" id="edit-user-department-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit-user-contact">Contact Number:</label>
+                    <input type="tel" id="edit-user-contact-input" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary">Save Changes</button>
+                    <button type="button" id="cancel-edit-user-btn" class="btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Item Group Modal -->
+    <div id="group-modal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="group-modal-title">Create Item Group</h2>
+            <form id="group-form">
+                <input type="hidden" id="group-id-input">
+                <div class="form-group">
+                    <label for="group-name">Group Name:</label>
+                    <input type="text" id="group-name-input" required>
+                </div>
+                <div class="form-group">
+                    <label for="group-description">Description:</label>
+                    <textarea id="group-description-input" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Select Items:</label>
+                    <div id="group-items-selection" class="item-switch-list">
+                        <!-- Will be populated dynamically -->
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn-primary" id="save-group-btn">Create Group</button>
+                    <button type="button" id="cancel-group-btn" class="btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Item Groups Display -->
+    <div id="item-groups-list">
+        <!-- Item groups will be rendered here -->
+    </div>
+
+    <!-- Add Item Modal -->
+    <div id="item-add-modal" class="modal hidden">
+        <div class="modal-content add-item-modal-content">
+            <span class="close">&times;</span>
+            <h2>Add New Item</h2>
+            <div class="modal-body-scroll">
+                <form id="add-item-form">
+                    <div class="form-group">
+                        <label for="item-id">Item ID:</label>
+                        <input type="text" id="item-id-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-name">Item Name:</label>
+                        <input type="text" id="item-name-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-status">Status:</label>
+                        <select id="item-status-input" required>
+                            <option value="in_progress">In Progress</option>
+                            <option value="rework_pending">Rework Pending</option>
+                            <option value="rework_done">Rework Done</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-assigned-to">Assign To:</label>
+                        <select id="item-assigned-to-input" required>
+                            <option value="">Select User</option>
+                            <!-- Will be populated dynamically -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="item-attachments">Attachments:</label>
+                        <input type="file" id="item-attachments-input" multiple accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png,.gif">
+                        <small class="file-help-text">You can select multiple files. Supported formats: PDF, DOC, DOCX, TXT, JPG, JPEG, PNG, GIF</small>
+                        <div id="selected-files-list" class="selected-files-list"></div>
+                    </div>
+                    <div id="rework-details-section" class="hidden">
+                        <div class="form-group">
+                            <label for="rework-reason">Rework Reason:</label>
+                            <textarea id="rework-reason-input" rows="3"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-actions">
+                <button type="submit" form="add-item-form" class="btn-primary">Add Item</button>
+                <button type="button" id="cancel-item-btn" class="btn-secondary">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add this before your script.js -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
